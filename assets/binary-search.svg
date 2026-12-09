@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 344" role="img" aria-labelledby="title desc">
+  <title id="title">Java DSA field notes by xnacro</title>
+  <desc id="desc">Binary search for 23 in eight sorted values. Probe 11 at index 3, then 31 at index 5, then find 23 at index 4.</desc>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#41524e" stroke-opacity=".32"/>
+    </pattern>
+  </defs>
+  <style>
+    text { font-family: Consolas, 'Liberation Mono', monospace; }
+    .heading { font-family: Georgia, 'Times New Roman', serif; font-size: 61px; fill: #1c2925; }
+    .small { font-size: 15px; letter-spacing: 1px; fill: #b9cbc0; }
+    .value { font-size: 23px; font-weight: bold; text-anchor: middle; }
+    .index { font-size: 14px; fill: #adc2b7; text-anchor: middle; }
+    .range { stroke: #c7fb79; stroke-width: 2; fill: none; }
+    .compare { font-size: 24px; font-weight: bold; fill: #eeefdc; }
+    .result { font-size: 19px; fill: #c7fb79; }
+    .frame1, .frame2 { opacity: 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      .frame { animation: 7.5s step-end infinite; }
+      .frame1 { animation-name: first; }
+      .frame2 { animation-name: second; }
+      .frame3 { animation-name: third; }
+      @keyframes first { 0%,100% {opacity:1} 32% {opacity:0} }
+      @keyframes second { 0%,64%,100% {opacity:0} 32% {opacity:1} }
+      @keyframes third { 0%,100% {opacity:0} 64% {opacity:1} }
+    }
+  </style>
+  <rect x="1" y="1" width="958" height="342" rx="16" fill="#192823"/>
+  <rect x="1" y="1" width="958" height="342" rx="16" fill="url(#grid)"/>
+  <path d="M17 1h360v342H17a16 16 0 0 1-16-16V17A16 16 0 0 1 17 1Z" fill="#f4eddd"/>
+  <path d="M41 56h27m-27 7h17" stroke="#ac4925" stroke-width="3"/>
+  <text x="83" y="64" font-size="15" letter-spacing="2" fill="#6d4633">XNACRO / LEETCODE</text>
+  <text class="heading" x="39" y="153">Java DSA</text>
+  <text class="heading" x="39" y="222" font-style="italic">field notes.</text>
+  <path d="M43 258h282" stroke="#cabda7"/>
+  <text x="43" y="298" fill="#744329" font-size="18">Algorithm study · 001</text>
+  <text x="426" y="58" fill="#c7fb79" font-size="19" font-weight="bold">Binary search</text>
+  <text x="426" y="94" class="small">TARGET = 23</text>
+  <path d="M426 114h474" stroke="#617168"/>
+  <g fill="#2b3e36" stroke="none">
+    <g transform="translate(426 169)"><rect width="53" height="58" rx="6"/><text class="value" fill="#e1ebdf" x="26.5" y="36">2</text><text class="index" x="26.5" y="80">0</text></g>
+    <g transform="translate(486 169)"><rect width="53" height="58" rx="6"/><text class="value" fill="#e1ebdf" x="26.5" y="36">5</text><text class="index" x="26.5" y="80">1</text></g>
+    <g transform="translate(546 169)"><rect width="53" height="58" rx="6"/><text class="value" fill="#e1ebdf" x="26.5" y="36">8</text><text class="index" x="26.5" y="80">2</text></g>
+    <g transform="translate(606 169)"><rect width="53" height="58" rx="6"/><text class="value" fill="#e1ebdf" x="26.5" y="36">11</text><text class="index" x="26.5" y="80">3</text></g>
+    <g transform="translate(666 169)"><rect width="53" height="58" rx="6"/><text class="value" fill="#e1ebdf" x="26.5" y="36">23</text><text class="index" x="26.5" y="80">4</text></g>
+    <g transform="translate(726 169)"><rect width="53" height="58" rx="6"/><text class="value" fill="#e1ebdf" x="26.5" y="36">31</text><text class="index" x="26.5" y="80">5</text></g>
+    <g transform="translate(786 169)"><rect width="53" height="58" rx="6"/><text class="value" fill="#e1ebdf" x="26.5" y="36">42</text><text class="index" x="26.5" y="80">6</text></g>
+    <g transform="translate(846 169)"><rect width="53" height="58" rx="6"/><text class="value" fill="#e1ebdf" x="26.5" y="36">56</text><text class="index" x="26.5" y="80">7</text></g>
+  </g>
+  <g class="frame frame1">
+    <path d="M426 161v-7h473v7" class="range"/>
+    <g transform="translate(606 169)">
+      <rect width="53" height="58" rx="6" fill="#ffac6b"/>
+      <text class="value" x="26.5" y="36" fill="#182322">11</text>
+    </g>
+    <text x="427" y="293" class="compare">11 &lt; 23</text>
+    <text x="560" y="292" class="result">Keep indices 4–7</text>
+    <text x="900" y="94" class="small" text-anchor="end">01 / 03</text>
+  </g>
+  <g class="frame frame2">
+    <path d="M666 161v-7h233v7" class="range"/>
+    <g transform="translate(726 169)">
+      <rect width="53" height="58" rx="6" fill="#ffac6b"/>
+      <text class="value" x="26.5" y="36" fill="#182322">31</text>
+    </g>
+    <text x="427" y="293" class="compare">31 &gt; 23</text>
+    <text x="560" y="292" class="result">Keep index 4</text>
+    <text x="900" y="94" class="small" text-anchor="end">02 / 03</text>
+  </g>
+  <g class="frame frame3">
+    <path d="M666 161v-7h53v7" class="range"/>
+    <g transform="translate(666 169)">
+      <rect width="53" height="58" rx="6" fill="#c7fb79"/>
+      <text class="value" x="26.5" y="36" fill="#182322">23</text>
+    </g>
+    <text x="427" y="293" class="compare">23 = 23</text>
+    <text x="560" y="292" class="result">Found at index 4</text>
+    <text x="900" y="94" class="small" text-anchor="end">03 / 03</text>
+  </g>
+</svg>
